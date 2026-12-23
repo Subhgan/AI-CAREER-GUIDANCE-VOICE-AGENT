@@ -8,10 +8,20 @@ from ai_service import get_ai_response
 # ---------------- PAGE SETTINGS ----------------
 
 st.set_page_config(
-    page_title="AI Career Guidance Assistant",
-    page_icon="🎓",
+    page_title="AI Career Guide",
+    page_icon="static/icon-512.png",
     layout="wide"
 )
+
+# ---------------- PWA METADATA ----------------
+
+st.markdown("""
+<link rel="manifest" href="/app/static/manifest.json">
+<meta name="theme-color" content="#071B49">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="AI Career Guide">
+""", unsafe_allow_html=True)
 
 # ---------------- SESSION DATA ----------------
 
@@ -60,7 +70,6 @@ def process_question(question):
             "content": answer
         })
 
-        # Generate voice response
         tts_language = (
             "ur" if st.session_state.language == "Urdu"
             else "en"
@@ -98,10 +107,7 @@ def send_text_message():
     ).strip()
 
     if question:
-
-        # Clear input inside callback
         st.session_state.typed_question = ""
-
         process_question(question)
 
 
@@ -109,8 +115,6 @@ def send_text_message():
 
 st.markdown("""
 <style>
-
-/* Main background */
 
 .stApp {
     background: radial-gradient(
@@ -126,8 +130,6 @@ header, footer {
     visibility: hidden;
 }
 
-/* Main heading */
-
 .main-title {
     text-align: center;
     color: #67e8f9;
@@ -142,8 +144,6 @@ header, footer {
     font-size: 15px;
     margin-bottom: 25px;
 }
-
-/* Glowing orb */
 
 .orb {
     width: 135px;
@@ -167,7 +167,6 @@ header, footer {
 }
 
 @keyframes pulse {
-
     from {
         transform: scale(.95);
         box-shadow: 0 0 30px #6366f1;
@@ -177,10 +176,7 @@ header, footer {
         transform: scale(1.06);
         box-shadow: 0 0 80px #a855f7;
     }
-
 }
-
-/* Chat messages */
 
 .stChatMessage {
     background: #172337 !important;
@@ -195,8 +191,6 @@ header, footer {
     color: #f8fafc !important;
 }
 
-/* Welcome box */
-
 .welcome-box {
     background: #172337;
     border: 1px solid #334155;
@@ -205,8 +199,6 @@ header, footer {
     color: #f8fafc;
     text-align: center;
 }
-
-/* Buttons */
 
 .stButton button {
     background: linear-gradient(
@@ -222,8 +214,6 @@ header, footer {
     font-weight: bold;
 }
 
-/* Text input */
-
 .stTextInput input {
     background: #1e293b !important;
     color: white !important;
@@ -231,15 +221,11 @@ header, footer {
     min-height: 42px;
 }
 
-/* Audio player */
-
 div[data-testid="stAudio"] {
     background: #172337;
     border-radius: 12px;
     padding: 8px;
 }
-
-/* Fixed bottom controls */
 
 .st-key-bottom_bar {
     position: fixed;
@@ -254,8 +240,6 @@ div[data-testid="stAudio"] {
     padding: 12px 22px 15px 22px;
 }
 
-/* Language label */
-
 .st-key-bottom_bar [data-testid="stSelectbox"] label {
     color: #67e8f9 !important;
     font-weight: 800 !important;
@@ -266,13 +250,9 @@ div[data-testid="stAudio"] {
     color: #ffffff !important;
 }
 
-/* Text input label */
-
 .st-key-bottom_bar [data-testid="stTextInput"] label {
     color: #67e8f9 !important;
 }
-
-/* Chat bottom spacing */
 
 .stMainBlockContainer {
     padding-bottom: 155px !important;
@@ -286,7 +266,7 @@ div[data-testid="stAudio"] {
 
 st.markdown("""
 <div class="main-title">
-🎓 AI CAREER GUIDANCE ASSISTANT
+🎓 AI CAREER GUIDE
 </div>
 
 <div class="subtitle">
@@ -307,7 +287,7 @@ if not st.session_state.messages:
     <div class="welcome-box">
 
         <h3 style="color:#67e8f9;">
-        Welcome to AI Career Guidance!
+        Welcome to AI Career Guide!
         </h3>
 
         <p style="color:#e2e8f0;">
@@ -333,7 +313,6 @@ else:
 # ---------------- ERROR DISPLAY ----------------
 
 if st.session_state.error_message:
-
     st.error(st.session_state.error_message)
 
 
@@ -359,8 +338,6 @@ with st.container(key="bottom_bar"):
         vertical_alignment="center"
     )
 
-    # Language selector
-
     with col_language:
 
         language = st.selectbox(
@@ -374,8 +351,6 @@ with st.container(key="bottom_bar"):
         )
 
         st.session_state.language = language
-
-    # Microphone
 
     with col_mic:
 
@@ -392,8 +367,6 @@ with st.container(key="bottom_bar"):
             key="career_mic"
         )
 
-    # Text input with Enter support
-
     with col_text:
 
         st.text_input(
@@ -403,8 +376,6 @@ with st.container(key="bottom_bar"):
             label_visibility="collapsed",
             on_change=send_text_message
         )
-
-    # Send button
 
     with col_send:
 
