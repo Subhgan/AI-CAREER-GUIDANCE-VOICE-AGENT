@@ -1,0 +1,6 @@
+
+streamlit
+streamlit-mic-recorder
+groq
+python-dotenv
+gTTS
